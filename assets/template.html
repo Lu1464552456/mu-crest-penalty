@@ -119,16 +119,6 @@
     animation:tilt 4s ease-in-out infinite;
   }
   @keyframes tilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
-  .bubble{
-    position:absolute;left:50%;top:-6px;transform:translateX(-102%) rotate(-3.5deg);
-    background:#fff;color:#13231b;font-size:12.5px;font-weight:800;letter-spacing:.5px;
-    padding:7px 12px;border-radius:12px;white-space:nowrap;z-index:2;
-    box-shadow:0 8px 18px rgba(0,0,0,.35);
-  }
-  .bubble::after{
-    content:"";position:absolute;right:16px;bottom:-5px;width:10px;height:10px;
-    background:#fff;border-radius:2px;transform:rotate(45deg);
-  }
   .vs{font-size:.5em;opacity:.4;font-weight:600;}
   .verdict{font-size:14px;color:rgba(255,255,255,.72);line-height:1.9;}
   .verdict b{color:var(--gold);}
@@ -176,7 +166,6 @@
   </div>
   <div class="scoreNames"><span>曼联</span><span>你</span></div>
   <div class="memeWrap">
-    <div class="bubble">我尽力了……</div>
     <img class="meme" id="memeImg" alt="B费摊手">
   </div>
   <div class="verdict" id="fVerdict"></div>
