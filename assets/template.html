@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>把曼联队徽当球踢</title>
+<title>曼B德比</title>
 <style>
   :root{
     --red:#da291c;
@@ -112,6 +112,23 @@
     font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.5);
     margin-top:-8px;
   }
+  .memeWrap{position:relative;display:flex;justify-content:center;padding-top:6px;}
+  .meme{
+    height:clamp(158px,25vh,232px);width:auto;display:block;
+    filter:drop-shadow(0 20px 34px rgba(0,0,0,.6));
+    animation:tilt 4s ease-in-out infinite;
+  }
+  @keyframes tilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+  .bubble{
+    position:absolute;left:50%;top:-6px;transform:translateX(-102%) rotate(-3.5deg);
+    background:#fff;color:#13231b;font-size:12.5px;font-weight:800;letter-spacing:.5px;
+    padding:7px 12px;border-radius:12px;white-space:nowrap;z-index:2;
+    box-shadow:0 8px 18px rgba(0,0,0,.35);
+  }
+  .bubble::after{
+    content:"";position:absolute;right:16px;bottom:-5px;width:10px;height:10px;
+    background:#fff;border-radius:2px;transform:rotate(45deg);
+  }
   .vs{font-size:.5em;opacity:.4;font-weight:600;}
   .verdict{font-size:14px;color:rgba(255,255,255,.72);line-height:1.9;}
   .verdict b{color:var(--gold);}
@@ -120,8 +137,9 @@
     background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
     color:rgba(255,255,255,.75);letter-spacing:1px;
   }
-  @media (max-height:560px){
+  @media (max-height:620px){
     .crestBig{display:none}
+    .memeWrap{display:none}
     .layer{gap:12px}
   }
 </style>
@@ -142,8 +160,8 @@
 <!-- ===== 视图：开始菜单 ===== -->
 <div class="layer" id="menu">
   <img class="crestBig" id="crestBig" alt="曼联队徽">
-  <div class="title">把曼联队徽当球踢</div>
-  <div class="sub">禁区外一点，球是队徽，门将是 B费。<br>选个比分，踢到记分牌上为止。</div>
+  <div class="title">曼B德比</div>
+  <div class="sub">球是曼联队徽，门将是 B费。<br>选个比分，把记分牌踢成 3:0 / 4:0。</div>
   <div class="btns">
     <button data-target="3">3 : 0<small>热身难度，B费反应慢半拍</small></button>
     <button data-target="4">4 : 0<small>正式难度，他越来越清醒</small></button>
@@ -157,6 +175,10 @@
     <span class="mu" id="fMu">0</span><span class="vs">:</span><span class="me" id="fMe">4</span>
   </div>
   <div class="scoreNames"><span>曼联</span><span>你</span></div>
+  <div class="memeWrap">
+    <div class="bubble">我尽力了……</div>
+    <img class="meme" id="memeImg" alt="B费摊手">
+  </div>
   <div class="verdict" id="fVerdict"></div>
   <div class="btns">
     <button id="again">再来一局</button>
@@ -171,6 +193,7 @@
   // ===== 素材 =====
   const CREST_SRC = "__CREST__";
   const BRUNO_SRC = "__BRUNO__";
+  const MEME_SRC = "__MEME__";
 
   const crestImg = new Image();
   const brunoImg = new Image();
@@ -181,6 +204,7 @@
   brunoImg.src = BRUNO_SRC;
   document.getElementById('crestIcon').src = CREST_SRC;
   document.getElementById('crestBig').src = CREST_SRC;
+  document.getElementById('memeImg').src = MEME_SRC;
 
   // ===== 画布 =====
   const cvs = document.getElementById('game');
@@ -961,7 +985,7 @@
   resetBall();
   keeper.x = goalCenter();
   if(/[?&]debug/.test(location.search)){
-    window.__G = { game: game, keeper: keeper, ball: ball, geo: geo, layout: layout };
+    window.__G = { game: game, keeper: keeper, ball: ball, geo: geo, layout: layout, final: showFinal };
   }
   requestAnimationFrame(loop);
 })();

@@ -1,6 +1,6 @@
-# 把曼联队徽当球踢 · 点球小游戏
+# 曼B德比
 
-一个纯前端单文件小游戏：球是曼联队徽，门将是 B费，你把队徽踢进网窝，把比分打成 **3:0 / 4:0**。
+一个纯前端单文件小游戏：球是曼联队徽，门将是 B费，你把队徽踢进网窝，把比分打成 **3:0 / 4:0**。终场结算页 B费摊手。
 
 ## 玩法
 
@@ -24,19 +24,24 @@ python -m http.server 8000
 ## 文件结构
 
 ```
-index.html              游戏本体（单文件，图片已内联）
-assets/crest_ball.png   去底队徽（处理后的球素材）
-assets/bruno_keeper.png 去底人像（守门员素材）
-assets/template.html    带占位符的源码模板
-assets/prep.py          图片处理：黑底/灰底抠图、去水印、裁切
-assets/build.py         把两张 PNG 内联进模板，生成 index.html
+index.html                     游戏本体（单文件，图片已内联）
+assets/crest_ball.png          去底队徽（处理后的球素材）
+assets/bruno_keeper.png        去底人像（守门员素材）
+assets/B费摊手.jpg             结算页摊手原图
+assets/bruno_shrug_fade.webp   结算页摊手（裁切 + 羽化边缘）
+assets/template.html           带占位符的源码模板
+assets/prep.py                 图片处理：黑底 / 灰底抠图、去水印、裁切
+assets/prep_meme3.py           摊手素材裁切与边缘羽化
+assets/build.py                把素材内联进模板，生成 index.html
+assets/shot.js                 本地无头浏览器截图工具（调试用）
 ```
 
 改完模板或素材后重新生成：
 
 ```bash
-python assets/prep.py     # 从原始图片重新抠图
-python assets/build.py    # 内联生成 index.html
+python assets/prep.py        # 从原始图片重新抠队徽与门将
+python assets/prep_meme3.py  # 重新处理结算页摊手图
+python assets/build.py       # 内联生成 曼B德比.html，再复制成 index.html
 ```
 
 ## 技术说明
